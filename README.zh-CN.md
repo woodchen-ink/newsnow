@@ -1,12 +1,11 @@
-![](/public/og-image.png)
+![](./public/og-image.png)
 
 [English](./README.md) | 简体中文 | [日本語](README.ja-JP.md)
 
 ***优雅地阅读实时热门新闻***
 
 > [!NOTE]
-> 当前版本为 DEMO，仅支持中文。正式版将提供更好的定制化功能和英文内容支持。
->
+> NewsNext（下一代 NewsNow）即将到来，快加入 [等待名单](https://tally.so/r/lbxxbo) 吧。
 
 ## 功能特性
 - 优雅的阅读界面设计，实时获取最新热点新闻

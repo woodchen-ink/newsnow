@@ -1,5 +1,8 @@
 export const updatedSourceIds = [
-  "dongqiudi",
+  "wallstreetcn-quick",
+  "wallstreetcn-news",
+  "wallstreetcn-hot",
+  "czlai",
   "github-trending-today",
   "github-go",
   "github-rust",
@@ -8,8 +11,6 @@ export const updatedSourceIds = [
   "nowcoder",
   "36kr-quick",
   "36kr-renqi",
-  "producthunt",
-  "aihot",
   "kuaishou",
   "sspai-latest",
   "czlexpress-latest",
