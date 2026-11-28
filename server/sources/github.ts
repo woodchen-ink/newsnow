@@ -39,8 +39,12 @@ const trendingRust = createTrendingSource("rust")
 const trendingTypeScript = createTrendingSource("typescript")
 const trendingPHP = createTrendingSource("php")
 
+// GitHub 官方博客 (RSS)
+const blog = defineBlogFeedSource("https://github.blog/feed/")
+
 export default defineSource({
   "github": trending,
+  "github-blog": blog,
   "github-trending-today": trending,
   "github-go": trendingGo,
   "github-rust": trendingRust,
