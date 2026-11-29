@@ -682,6 +682,8 @@ export const originSources = {
     color: "green",
     type: "hottest",
     home: "https://www.freebuf.com/",
+    // 阿里云 WAF 拦截机房 IP 的自动化请求, Cloudflare 上抓不到
+    disable: "cf",
   },
 
   "qqvideo": {
