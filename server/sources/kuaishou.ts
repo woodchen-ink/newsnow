@@ -24,11 +24,27 @@ interface HotRankData {
   }[]
 }
 
+const HOME_URL = "https://www.kuaishou.com/?isHome=1"
+
+// 从 Cloudflare 出口访问快手很不稳定, 各条路径交替超时 / 5xx, 按顺序逐个尝试
+const HOME_CANDIDATES = [
+  `https://p0.czl.net/${HOME_URL}`,
+  `https://i.czl.net/mirror/${HOME_URL}`,
+  HOME_URL,
+]
+
+async function fetchHomeHtml() {
+  for (const url of HOME_CANDIDATES) {
+    const html = await myFetch<string>(url, { responseType: "text" as any, retry: 1, timeout: 8000 }).catch(() => "")
+    if (html.includes("__APOLLO_STATE__")) return html
+  }
+  throw new Error("无法获取快手首页")
+}
+
 export default defineSource(async () => {
-  // 获取快手首页HTML
-  const html = await myFetch("https://p0.czl.net/https://www.kuaishou.com/?isHome=1")
+  const html = await fetchHomeHtml()
   // 提取window.__APOLLO_STATE__中的数据
-  const matches = (html as string).match(/window\.__APOLLO_STATE__\s*=\s*(\{.+?\});/)
+  const matches = html.match(/window\.__APOLLO_STATE__\s*=\s*(\{.+?\});/)
   if (!matches) {
     throw new Error("无法获取快手热榜数据")
   }
