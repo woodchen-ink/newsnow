@@ -34,8 +34,18 @@ function toTimestamp(date?: string): number | undefined {
   return Number.isNaN(t) ? undefined : t
 }
 
-// 科技公司博客 RSS / Atom 源: 部分 feed 是全量归档 (OpenAI 上千条), 按时间倒序只取最新 limit 条
-export function defineBlogFeedSource(url: string, limit = 30): SourceGetter {
+interface BlogFeedOption {
+  // 默认 30, 与 /api/s 的截断一致
+  limit?: number
+  // 过滤条目, 如混合 feed 里剔除 changelog、GitHub Releases 里剔除预发布版本
+  filter?: (item: { title: string, url: string }) => boolean
+  // 改写标题, 如 GitHub Releases 只有版本号, 补上产品名
+  formatTitle?: (title: string) => string
+}
+
+// 科技公司博客 / Changelog 的 RSS / Atom 源: 部分 feed 是全量归档 (OpenAI 上千条), 按时间倒序只取最新 limit 条
+export function defineBlogFeedSource(url: string, option: BlogFeedOption = {}): SourceGetter {
+  const { limit = 30, filter, formatTitle } = option
   return async () => {
     const data = await rss2json(url)
     if (!data?.items.length) throw new Error(`Cannot fetch feed: ${url}`)
@@ -44,9 +54,10 @@ export function defineBlogFeedSource(url: string, limit = 30): SourceGetter {
       const link = pickLink(item.link)
       const title = typeof item.title === "string" ? decodeEntities(item.title).trim() : ""
       if (!link || !title) continue
+      if (filter && !filter({ title, url: link })) continue
       news.push({
         id: link,
-        title,
+        title: formatTitle ? formatTitle(title) : title,
         url: link,
         pubDate: toTimestamp(item.created),
       })

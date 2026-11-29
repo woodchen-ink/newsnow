@@ -147,18 +147,62 @@
     "title": "最热"
   },
   "cloudflare": {
-    "name": "Cloudflare 博客",
+    "redirect": "cloudflare-blog",
+    "name": "Cloudflare",
     "column": "tech",
     "home": "https://blog.cloudflare.com",
     "color": "orange",
-    "interval": 3600000
+    "interval": 3600000,
+    "title": "博客"
+  },
+  "cloudflare-blog": {
+    "name": "Cloudflare",
+    "column": "tech",
+    "home": "https://blog.cloudflare.com",
+    "color": "orange",
+    "interval": 3600000,
+    "title": "博客"
+  },
+  "cloudflare-changelog": {
+    "name": "Cloudflare",
+    "column": "tech",
+    "home": "https://blog.cloudflare.com",
+    "color": "orange",
+    "interval": 3600000,
+    "title": "Changelog"
+  },
+  "cloudflare-devplatform": {
+    "name": "Cloudflare",
+    "column": "tech",
+    "home": "https://blog.cloudflare.com",
+    "color": "orange",
+    "interval": 3600000,
+    "title": "开发者平台更新"
   },
   "openai": {
-    "name": "OpenAI 新闻",
+    "redirect": "openai-news",
+    "name": "OpenAI",
     "column": "tech",
     "home": "https://openai.com/news",
     "color": "gray",
-    "interval": 3600000
+    "interval": 3600000,
+    "title": "新闻"
+  },
+  "openai-news": {
+    "name": "OpenAI",
+    "column": "tech",
+    "home": "https://openai.com/news",
+    "color": "gray",
+    "interval": 3600000,
+    "title": "新闻"
+  },
+  "openai-codex": {
+    "name": "OpenAI",
+    "column": "tech",
+    "home": "https://openai.com/news",
+    "color": "gray",
+    "interval": 3600000,
+    "title": "Codex 更新"
   },
   "anthropic": {
     "redirect": "anthropic-news",
@@ -186,18 +230,54 @@
     "title": "工程博客"
   },
   "claude": {
-    "name": "Claude 博客",
+    "redirect": "claude-blog",
+    "name": "Claude",
     "column": "tech",
     "home": "https://claude.com/blog",
     "color": "orange",
-    "interval": 3600000
+    "interval": 3600000,
+    "title": "博客"
+  },
+  "claude-blog": {
+    "name": "Claude",
+    "column": "tech",
+    "home": "https://claude.com/blog",
+    "color": "orange",
+    "interval": 3600000,
+    "title": "博客"
+  },
+  "claude-code": {
+    "name": "Claude",
+    "column": "tech",
+    "home": "https://claude.com/blog",
+    "color": "orange",
+    "interval": 3600000,
+    "title": "Claude Code 发布"
   },
   "vercel": {
-    "name": "Vercel 博客",
+    "redirect": "vercel-blog",
+    "name": "Vercel",
     "column": "tech",
     "home": "https://vercel.com/blog",
     "color": "slate",
-    "interval": 3600000
+    "interval": 3600000,
+    "title": "博客"
+  },
+  "vercel-blog": {
+    "name": "Vercel",
+    "column": "tech",
+    "home": "https://vercel.com/blog",
+    "color": "slate",
+    "interval": 3600000,
+    "title": "博客"
+  },
+  "vercel-changelog": {
+    "name": "Vercel",
+    "column": "tech",
+    "home": "https://vercel.com/blog",
+    "color": "slate",
+    "interval": 3600000,
+    "title": "Changelog"
   },
   "deepmind": {
     "name": "Google DeepMind",
@@ -576,6 +656,14 @@
     "color": "gray",
     "interval": 3600000,
     "title": "官方博客"
+  },
+  "github-changelog": {
+    "name": "Github",
+    "column": "tech",
+    "home": "https://github.com/",
+    "color": "gray",
+    "interval": 3600000,
+    "title": "Changelog"
   },
   "bilibili": {
     "redirect": "bilibili-hot-search",

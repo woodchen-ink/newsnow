@@ -124,18 +124,40 @@ export const originSources = {
     },
   },
   "cloudflare": {
-    name: "Cloudflare 博客",
+    name: "Cloudflare",
     color: "orange",
     column: "tech",
     home: "https://blog.cloudflare.com",
-    interval: Time.Slow,
+    sub: {
+      blog: {
+        title: "博客",
+        interval: Time.Slow,
+      },
+      changelog: {
+        title: "Changelog",
+        interval: Time.Slow,
+      },
+      devplatform: {
+        title: "开发者平台更新",
+        interval: Time.Slow,
+      },
+    },
   },
   "openai": {
-    name: "OpenAI 新闻",
+    name: "OpenAI",
     color: "gray",
     column: "tech",
     home: "https://openai.com/news",
-    interval: Time.Slow,
+    sub: {
+      news: {
+        title: "新闻",
+        interval: Time.Slow,
+      },
+      codex: {
+        title: "Codex 更新",
+        interval: Time.Slow,
+      },
+    },
   },
   "anthropic": {
     name: "Anthropic",
@@ -154,18 +176,36 @@ export const originSources = {
     },
   },
   "claude": {
-    name: "Claude 博客",
+    name: "Claude",
     color: "orange",
     column: "tech",
     home: "https://claude.com/blog",
-    interval: Time.Slow,
+    sub: {
+      blog: {
+        title: "博客",
+        interval: Time.Slow,
+      },
+      code: {
+        title: "Claude Code 发布",
+        interval: Time.Slow,
+      },
+    },
   },
   "vercel": {
-    name: "Vercel 博客",
+    name: "Vercel",
     color: "slate",
     column: "tech",
     home: "https://vercel.com/blog",
-    interval: Time.Slow,
+    sub: {
+      blog: {
+        title: "博客",
+        interval: Time.Slow,
+      },
+      changelog: {
+        title: "Changelog",
+        interval: Time.Slow,
+      },
+    },
   },
   "deepmind": {
     name: "Google DeepMind",
@@ -447,6 +487,10 @@ export const originSources = {
       },
       "blog": {
         title: "官方博客",
+        interval: Time.Slow,
+      },
+      "changelog": {
+        title: "Changelog",
         interval: Time.Slow,
       },
     },
