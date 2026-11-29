@@ -74,10 +74,6 @@ export function Menu() {
                 <span className="i-ph:chat-circle-dots-duotone inline-block" />
                 <span>反馈</span>
               </li>
-              <li onClick={() => window.open(Homepage)}>
-                <span className="i-ph:github-logo-duotone inline-block" />
-                <span>Star on Github </span>
-              </li>
             </ol>
           </motion.div>
         </div>

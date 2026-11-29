@@ -17,12 +17,6 @@ function GoTop() {
   )
 }
 
-function Github() {
-  return (
-    <button type="button" title="Github" className="i-ph:github-logo-duotone btn" onClick={() => window.open(Homepage)} />
-  )
-}
-
 function Refresh() {
   const currentSources = useAtomValue(currentSourcesAtom)
   const { refresh } = useRefetch()
@@ -59,9 +53,10 @@ export function Header() {
             </p>
           </span>
         </Link>
-        <a target="_blank" href={`${Homepage}/releases/tag/v${Version}`} className="btn text-sm ml-1 font-mono">
+        {/* 上游仓库不是本站的, 版本号只展示不外链 */}
+        <span className="text-sm ml-1 font-mono op-50">
           {`v${Version}`}
-        </a>
+        </span>
       </span>
       <span className="justify-self-center">
         <span className="hidden md:(inline-block)">
@@ -71,7 +66,6 @@ export function Header() {
       <span className="justify-self-end flex gap-2 items-center text-xl text-primary-600 dark:text-primary">
         <GoTop />
         <Refresh />
-        <Github />
         <Menu />
       </span>
     </>
