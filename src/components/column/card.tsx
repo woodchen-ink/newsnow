@@ -33,11 +33,11 @@ export const CardWrapper = forwardRef<HTMLElement, ItemsProps>(({ id, isDragging
     <div
       ref={ref}
       className={$(
-        "flex flex-col h-500px rounded-2xl p-4 cursor-default",
-        // "backdrop-blur-5",
+        // 中性卡片: 来源色只留在图标上, 不铺满卡片
+        "flex flex-col h-480px rounded-xl cursor-default overflow-hidden",
+        "bg-surface-card border border-line shadow-card",
         "transition-opacity-300",
         isDragging && "op-50",
-        `bg-${sources[id].color}-500 dark:bg-${sources[id].color} bg-op-40!`,
       )}
       style={{
         transformOrigin: "50% 50%",
@@ -106,10 +106,10 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
 
   return (
     <>
-      <div className={$("flex justify-between mx-2 mt-0 mb-2 items-center")}>
-        <div className="flex gap-2 items-center">
+      <div className="flex justify-between items-center gap-2 px-3 h-14 shrink-0 border-b border-line">
+        <div className="flex gap-2.5 items-center min-w-0">
           <a
-            className={$("w-8 h-8 rounded-full bg-cover")}
+            className="w-7 h-7 shrink-0 rounded-md bg-cover"
             target="_blank"
             href={sources[id].home}
             title={sources[id].desc}
@@ -117,35 +117,38 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
               backgroundImage: `url(/icons/${id.split("-")[0]}.png)`,
             }}
           />
-          <span className="flex flex-col">
-            <span className="flex items-center gap-2">
+          <span className="flex flex-col min-w-0">
+            <span className="flex items-center gap-1.5 min-w-0">
               <span
-                className="text-xl font-bold"
+                className="text-sm font-semibold color-fg truncate"
                 title={sources[id].desc}
               >
                 {sources[id].name}
               </span>
-              {sources[id]?.title && <span className={$("text-sm", `color-${sources[id].color} bg-base op-80 bg-op-50! px-1 rounded`)}>{sources[id].title}</span>}
+              {sources[id]?.title && <span className="shrink-0 text-xs px-1.5 rounded bg-surface-secondary color-fg-muted">{sources[id].title}</span>}
             </span>
-            <span className="text-xs op-70"><UpdatedTime isError={isError} updatedTime={data?.updatedTime} /></span>
+            <span className={$("text-xs", isError ? "color-red-400" : "color-fg-subtle")}><UpdatedTime isError={isError} updatedTime={data?.updatedTime} /></span>
           </span>
         </div>
-        <div className={$("flex gap-2 text-lg", `color-${sources[id].color}`)}>
+        <div className="flex gap-2 text-base shrink-0">
           <button
             type="button"
-            className={$("btn i-ph:arrow-counter-clockwise-duotone", isFetching && "animate-spin i-ph:circle-dashed-duotone")}
+            title="刷新"
+            className={$("btn i-ph:arrow-clockwise", isFetching && "animate-spin")}
             onClick={() => refresh(id)}
           />
           <button
             type="button"
-            className={$("btn", isFocused ? "i-ph:star-fill" : "i-ph:star-duotone")}
+            title={isFocused ? "取消关注" : "关注"}
+            className={$(isFocused ? "i-ph:star-fill color-amber-400 cursor-pointer" : "btn i-ph:star")}
             onClick={toggleFocus}
           />
           {/* firefox cannot drag a button */}
           {setHandleRef && (
             <div
               ref={setHandleRef}
-              className={$("btn", "i-ph:dots-six-vertical-duotone", "cursor-grab")}
+              title="拖动排序"
+              className={$("btn", "i-ph:dots-six-vertical", "cursor-grab")}
             />
           )}
         </div>
@@ -153,9 +156,8 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
 
       <OverlayScrollbar
         className={$([
-          "h-full p-2 overflow-y-auto rounded-2xl bg-base bg-op-70!",
+          "flex-1 min-h-0 px-3 py-2 overflow-y-auto",
           isFetching && `animate-pulse`,
-          `sprinkle-${sources[id].color}`,
         ])}
         options={{
           overflow: { x: "hidden" },
@@ -229,7 +231,7 @@ function NewsUpdatedTime({ date }: { date: string | number }) {
 function NewsListHot({ items }: { items: NewsItem[] }) {
   const { width } = useWindowSize()
   return (
-    <ol className="flex flex-col gap-2">
+    <ol className="flex flex-col gap-0.5">
       {items?.map((item, i) => (
         <a
           href={width < 768 ? item.mobileUrl || item.url : item.url}
@@ -237,19 +239,23 @@ function NewsListHot({ items }: { items: NewsItem[] }) {
           key={item.id}
           title={item.extra?.hover}
           className={$(
-            "flex gap-2 items-center items-stretch relative cursor-pointer [&_*]:cursor-pointer transition-all",
-            "hover:bg-neutral-400/10 rounded-md pr-1 visited:(text-neutral-400)",
+            "flex gap-2 items-start relative cursor-pointer [&_*]:cursor-pointer transition-colors",
+            "hover:bg-surface-accent rounded-md px-1 py-1 -mx-1 color-fg visited:color-fg-subtle",
           )}
         >
-          <span className={$("bg-neutral-400/10 min-w-6 flex justify-center items-center rounded-md text-sm")}>
+          <span className={$(
+            "min-w-5 h-5 flex justify-center items-center rounded text-xs tabular-nums shrink-0 mt-0.5",
+            i < 3 ? "bg-surface-secondary color-fg font-semibold" : "color-fg-subtle",
+          )}
+          >
             {i + 1}
           </span>
           {!!item.extra?.diff && <DiffNumber diff={item.extra.diff} />}
-          <span className="self-start line-height-none">
-            <span className="mr-2 text-base">
+          <span className="text-sm leading-relaxed">
+            <span className="mr-2">
               {item.title}
             </span>
-            <span className="text-xs text-neutral-400/80 truncate align-middle">
+            <span className="text-xs color-fg-subtle truncate align-middle">
               <ExtraInfo item={item} />
             </span>
           </span>
@@ -262,22 +268,21 @@ function NewsListHot({ items }: { items: NewsItem[] }) {
 function NewsListTimeLine({ items }: { items: NewsItem[] }) {
   const { width } = useWindowSize()
   return (
-    <ol className="border-s border-neutral-400/50 flex flex-col ml-1">
+    <ol className="flex flex-col gap-0.5">
       {items?.map(item => (
         <li key={`${item.id}-${item.pubDate || item?.extra?.date || ""}`} className="flex flex-col">
-          <span className="flex items-center gap-1 text-neutral-400/50 ml--1px">
-            <span className="">-</span>
-            <span className="text-xs text-neutral-400/80">
+          <span className="flex items-center gap-1.5 px-1 pt-1">
+            <span className="text-xs color-fg-subtle tabular-nums">
               {(item.pubDate || item?.extra?.date) && <NewsUpdatedTime date={(item.pubDate || item?.extra?.date)!} />}
             </span>
-            <span className="text-xs text-neutral-400/80">
+            <span className="text-xs color-fg-subtle">
               <ExtraInfo item={item} />
             </span>
           </span>
           <a
             className={$(
-              "ml-2 px-1 hover:bg-neutral-400/10 rounded-md visited:(text-neutral-400/80)",
-              "cursor-pointer [&_*]:cursor-pointer transition-all",
+              "px-1 pb-1 -mx-0 text-sm leading-relaxed color-fg hover:bg-surface-accent rounded-md visited:color-fg-subtle",
+              "cursor-pointer [&_*]:cursor-pointer transition-colors",
             )}
             href={width < 768 ? item.mobileUrl || item.url : item.url}
             title={item.extra?.hover}

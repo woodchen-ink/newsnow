@@ -38,7 +38,7 @@ export function Dnd() {
         <motion.ol
           className={isMobile
             ? "flex px-2 gap-6 pb-4 scroll-smooth"
-            : "grid w-full gap-6"}
+            : "grid w-full gap-4"}
           ref={parent}
           style={isMobile
             ? {
@@ -137,30 +137,29 @@ function DndWrapper({ items, setItems, isSingleColumn, sortable, children }: Pro
 function CardOverlay({ id }: { id: SourceID }) {
   return (
     <div className={$(
-      "flex flex-col p-4 backdrop-blur-5",
-      `bg-${sources[id].color}-500 dark:bg-${sources[id].color} bg-op-40!`,
-      !isiOS() && "rounded-2xl",
+      "flex flex-col px-3 h-14 justify-center bg-surface-popover border border-line shadow-popover",
+      !isiOS() && "rounded-xl",
     )}
     >
-      <div className={$("flex justify-between mx-2 items-center")}>
-        <div className="flex gap-2 items-center">
+      <div className="flex justify-between items-center">
+        <div className="flex gap-2.5 items-center">
           <div
-            className={$("w-8 h-8 rounded-full bg-cover")}
+            className="w-7 h-7 rounded-md bg-cover"
             style={{
               backgroundImage: `url(/icons/${id.split("-")[0]}.png)`,
             }}
           />
           <span className="flex flex-col">
             <span className="flex items-center gap-2">
-              <span className="text-xl font-bold">
+              <span className="text-sm font-semibold color-fg">
                 {sources[id].name}
               </span>
-              {sources[id]?.title && <span className={$("text-sm", `color-${sources[id].color} bg-base op-80 bg-op-50! px-1 rounded`)}>{sources[id].title}</span>}
+              {sources[id]?.title && <span className="text-xs px-1.5 rounded bg-surface-secondary color-fg-muted">{sources[id].title}</span>}
             </span>
-            <span className="text-xs op-70">拖拽中</span>
+            <span className="text-xs color-fg-subtle">拖拽中</span>
           </span>
         </div>
-        <div className={$("flex gap-2 text-lg", `color-${sources[id].color}`)}>
+        <div className="flex gap-2 text-base color-fg-muted">
           <button
             type="button"
             className={$("i-ph:dots-six-vertical-duotone", "cursor-grabbing")}
@@ -181,7 +180,7 @@ function SortableCardWrapper({ id, sortable }: ItemsProps & { sortable: boolean 
 
   useEffect(() => {
     if (OverlayContainer) {
-      OverlayContainer!.className += $(`bg-base`, !isiOS() && "rounded-2xl")
+      OverlayContainer!.className += $(!isiOS() && "rounded-xl")
     }
   }, [OverlayContainer])
 

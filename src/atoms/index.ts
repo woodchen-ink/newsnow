@@ -38,3 +38,6 @@ export const goToTopAtom = atom({
   el: undefined as HTMLElement | undefined,
   fn: undefined as (() => void) | undefined,
 })
+
+// 手机端导航抽屉
+export const mobileNavOpenAtom = atom(false)

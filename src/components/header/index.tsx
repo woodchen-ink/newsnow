@@ -1,73 +1,64 @@
-import { Link } from "@tanstack/react-router"
-import { useIsFetching } from "@tanstack/react-query"
-import type { SourceID } from "@shared/types"
-import { NavBar } from "../navbar"
-import { Menu } from "./menu"
-import { currentSourcesAtom, goToTopAtom } from "~/atoms"
+import { AnimatePresence, motion } from "framer-motion"
+import { Account } from "../sidebar/account"
+import { Brand, SearchEntry } from "../sidebar/brand"
+import { Credit } from "../sidebar"
+import { ColumnNav } from "../sidebar/nav"
+import { mobileNavOpenAtom } from "~/atoms"
 
-function GoTop() {
-  const { ok, fn: goToTop } = useAtomValue(goToTopAtom)
-  return (
-    <button
-      type="button"
-      title="Go To Top"
-      className={$("i-ph:arrow-fat-up-duotone", ok ? "op-50 btn" : "op-0")}
-      onClick={goToTop}
-    />
-  )
-}
-
-function Refresh() {
-  const currentSources = useAtomValue(currentSourcesAtom)
-  const { refresh } = useRefetch()
-  const refreshAll = useCallback(() => refresh(...currentSources), [refresh, currentSources])
-
-  const isFetching = useIsFetching({
-    predicate: (query) => {
-      const [type, id] = query.queryKey as ["source" | "entire", SourceID]
-      return (type === "source" && currentSources.includes(id)) || type === "entire"
-    },
-  })
-
-  return (
-    <button
-      type="button"
-      title="Refresh"
-      className={$("i-ph:arrow-counter-clockwise-duotone btn", isFetching && "animate-spin i-ph:circle-dashed-duotone")}
-      onClick={refreshAll}
-    />
-  )
-}
-
-export function Header() {
+// 手机端顶栏: 菜单按钮打开抽屉 (与桌面侧栏同一份导航), 桌面端不渲染
+export function MobileHeader() {
+  const setOpen = useSetAtom(mobileNavOpenAtom)
+  const { toggle } = useSearchBar()
   return (
     <>
-      <span className="flex justify-self-start">
-        <Link to="/" className="flex gap-2 items-center">
-          <div className="h-10 w-10 bg-cover" title="logo" style={{ backgroundImage: "url(/icon.svg)" }} />
-          <span className="text-2xl font-brand line-height-none!">
-            <p>News</p>
-            <p className="mt--1">
-              <span className="color-primary-6">N</span>
-              <span>ow</span>
-            </p>
-          </span>
-        </Link>
-        {/* 上游仓库不是本站的, 版本号只展示不外链 */}
-        <span className="text-sm ml-1 font-mono op-50">
-          {`v${Version}`}
-        </span>
-      </span>
-      <span className="justify-self-center">
-        <span className="hidden md:(inline-block)">
-          <NavBar />
-        </span>
-      </span>
-      <span className="justify-self-end flex gap-2 items-center text-xl text-primary-600 dark:text-primary">
-        <GoTop />
-        <Refresh />
-        <Menu />
-      </span>
+      <header className="md:hidden sticky top-0 z-10 flex items-center justify-between h-12 px-3 bg-surface border-b border-line">
+        <button type="button" title="菜单" className="btn i-ph:list text-xl" onClick={() => setOpen(true)} />
+        <Brand />
+        <button type="button" title="搜索源" className="btn i-ph:magnifying-glass text-xl" onClick={() => toggle(true)} />
+      </header>
+      <MobileDrawer />
     </>
+  )
+}
+
+function MobileDrawer() {
+  const [open, setOpen] = useAtom(mobileNavOpenAtom)
+  const close = useCallback(() => setOpen(false), [setOpen])
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <div className="md:hidden fixed inset-0 z-50">
+          <motion.div
+            className="absolute inset-0 bg-black/50"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            onClick={close}
+          />
+          <motion.aside
+            className="absolute inset-y-0 left-0 w-72 max-w-[85vw] flex flex-col bg-surface-subtle border-r border-line"
+            initial={{ x: "-100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "-100%" }}
+            transition={{ type: "tween", duration: 0.2 }}
+          >
+            <div className="flex items-center justify-between h-12 px-4 shrink-0">
+              <Brand />
+              <button type="button" title="关闭" className="btn i-ph:x text-xl" onClick={close} />
+            </div>
+            <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-4 px-3 pb-4">
+              <SearchEntry onOpen={close} />
+              <ColumnNav onNavigate={close} />
+            </div>
+            <div className="shrink-0 border-t border-line px-3 py-3">
+              <Account />
+              <Credit className="px-2.5 pt-2" />
+            </div>
+          </motion.aside>
+        </div>
+      )}
+    </AnimatePresence>
   )
 }

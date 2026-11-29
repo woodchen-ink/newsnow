@@ -1,10 +1,50 @@
 @import url(@unocss/reset/tailwind.css);
 @import url(overlayscrollbars/overlayscrollbars.css);
 
+/* 设计令牌: 中性色承担结构 (下沉面 < 页面 < 卡片 < 浮层), 组件只引用变量 */
+:root {
+  --background-subtle: #ECEEF1;
+  --background: #F4F5F7;
+  --card: #FFFFFF;
+  --popover: #FFFFFF;
+  --muted: #F5F6F8;
+  --secondary: #EEF0F2;
+  --accent: rgb(10 10 10 / 7%);
+  --border: #E2E4E8;
+  --foreground: #0A0A0A;
+  --foreground-muted: #525252;
+  --foreground-subtle: #7A7A7A;
+  --brand: #2EA7E0;
+  --brand-strong: #09669A;
+  --brand-soft: #DCEFFA;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 4%), 0 1px 3px rgb(0 0 0 / 6%);
+  --shadow-popover: 0 4px 12px rgb(0 0 0 / 8%), 0 1px 3px rgb(0 0 0 / 6%);
+}
+
+html.dark {
+  --background-subtle: #101011;
+  --background: #161617;
+  --card: #1F1F21;
+  --popover: #2A2A2D;
+  --muted: #272729;
+  --secondary: #29292C;
+  --accent: rgb(255 255 255 / 8%);
+  --border: #303035;
+  --foreground: #EDEDED;
+  --foreground-muted: #A1A1A1;
+  --foreground-subtle: #7E7E82;
+  --brand: #4FB8E8;
+  --brand-strong: #6CC4EE;
+  --brand-soft: #12344A;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px rgb(0 0 0 / 25%);
+  --shadow-popover: 0 8px 24px rgb(0 0 0 / 45%), 0 2px 6px rgb(0 0 0 / 30%);
+}
+
 html,
 body,
 #app {
   height: 100vh;
+  height: 100dvh;
   margin: 0;
   padding: 0;
 }
@@ -20,7 +60,7 @@ html.dark {
 }
 
 body {
-  --at-apply: color-base bg-base sprinkle-primary text-base;
+  --at-apply: color-base bg-base text-base;
   -moz-user-select: none;
   -webkit-user-select: none;
   user-select: none;
@@ -48,9 +88,6 @@ button:disabled {
   user-select: none;
 }
 
-#dropdown-menu li {
-  --at-apply: hover:bg-neutral-400/10 rounded-md flex items-center p-1 gap-1;
-}
 
 
 .grabbing * {

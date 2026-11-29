@@ -4,10 +4,9 @@ import { Outlet, createRootRouteWithContext } from "@tanstack/react-router"
 import { TanStackRouterDevtools } from "@tanstack/router-devtools"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import type { QueryClient } from "@tanstack/react-query"
-import { isMobile } from "react-device-detect"
-import { Header } from "~/components/header"
+import { MobileHeader } from "~/components/header"
+import { Sidebar } from "~/components/sidebar"
 import { GlobalOverlayScrollbar } from "~/components/common/overlay-scrollbar"
-import { Footer } from "~/components/footer"
 import { Toast } from "~/components/common/toast"
 import { SearchBar } from "~/components/common/search-bar"
 
@@ -29,41 +28,18 @@ function RootComponent() {
   useOnReload()
   useSync()
   usePWA()
+  // 桌面: 侧栏与主区各自滚动, 主区铺满侧栏右侧; 手机: 侧栏收进抽屉, 顶栏随主区 sticky
   return (
     <>
-      <GlobalOverlayScrollbar
-        className={$([
-          !isMobile && "px-4",
-          "h-full overflow-x-auto",
-          "md:(px-10)",
-          "lg:(px-24)",
-        ])}
-      >
-        <header
-          className={$([
-            "grid items-center py-4 px-5",
-            "lg:(py-6)",
-            "sticky top-0 z-10 backdrop-blur-md",
-          ])}
-          style={{
-            gridTemplateColumns: "50px auto 50px",
-          }}
-        >
-          <Header />
-        </header>
-        <main className={$([
-          "mt-2",
-          "min-h-[calc(100vh-180px)]",
-          "md:(min-h-[calc(100vh-175px)])",
-          "lg:(min-h-[calc(100vh-194px)])",
-        ])}
-        >
-          <Outlet />
-        </main>
-        <footer className="py-6 flex flex-col items-center justify-center text-sm text-neutral-500 font-mono">
-          <Footer />
-        </footer>
-      </GlobalOverlayScrollbar>
+      <div className="flex h-full">
+        <Sidebar />
+        <GlobalOverlayScrollbar className="flex-1 min-w-0 h-full overflow-y-auto overscroll-contain">
+          <MobileHeader />
+          <main className="px-3 py-4 md:(px-6 py-5)">
+            <Outlet />
+          </main>
+        </GlobalOverlayScrollbar>
+      </div>
       <Toast />
       <SearchBar />
       {import.meta.env.DEV && (
